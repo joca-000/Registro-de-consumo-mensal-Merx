@@ -1,15 +1,21 @@
-import { useState } from "react";
-import { Formulario } from "./formulario";
+import { useEffect, useState } from "react";
+import { Formulario } from "./Formulario";
 import type { Leitura } from "./tipos";
+import { Tabela } from "./tabela";
 
 function App() {
   const [leituras, setLeituras] = useState<Leitura[]>([]);
+
+  useEffect(() => {
+  fetch("/api/leituras").then((r) => r.json()).then(setLeituras);
+}, []);
 
   return (
     <main>
       <h1>Registro de Consumo de Energia</h1>
       <Formulario aoCadastrar={(nova) => setLeituras([...leituras, nova])} />
-      <p>{leituras.length} leitura(s) cadastrada(s)</p>
+      <h2>Leituras</h2>
+      <Tabela leituras={leituras} />
     </main>
   );
 }
