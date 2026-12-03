@@ -1,5 +1,5 @@
 import express from "express";
-import { salvarLeitura } from "./repositorio.ts";
+import { listarLeituras, salvarLeitura } from "./repositorio.ts";
 
 const app = express();
 app.use(express.json());
@@ -9,6 +9,10 @@ app.get("/api/saude", (req, res) => {
 });
 
 const PORTA = 3000;
+
+app.get("/api/leituras", async (req, res) => {
+  res.json(await listarLeituras());
+});
 
 app.post("/api/leituras", async (req, res) => {
   const { cliente, mes, kwh } = req.body;
