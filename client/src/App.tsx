@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Formulario } from "./Formulario";
 import type { Leitura } from "./tipos";
 import { Tabela } from "./tabela";
+import { Totais } from "./totais";
 
 function App() {
   const [leituras, setLeituras] = useState<Leitura[]>([]);
@@ -16,6 +17,9 @@ function App() {
       <Formulario aoCadastrar={(nova) => setLeituras([...leituras, nova])} />
       <h2>Leituras</h2>
       <Tabela leituras={leituras} />
+
+      <h2>Consumo total por cliente</h2>
+      <Totais leituras={leituras} />
     </main>
   );
 }
