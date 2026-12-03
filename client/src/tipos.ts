@@ -1,0 +1,1 @@
+export type Leitura = { id: string; cliente: string; mes: string; kwh: number };
